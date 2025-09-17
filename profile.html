@@ -1,0 +1,186 @@
+<!-- user/profile.html -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profile - Smart Queue Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet" />
+</head>
+<body class="bg-neutral-100 text-slate-700 min-h-screen flex flex-col">
+
+  <!-- Header Include -->
+  <div id="header-include"></div>
+
+  <main class="flex-grow max-w-3xl mx-auto px-6 py-12">
+    <h1 class="text-3xl font-bold mb-8 text-indigo-700 text-center">My Profile</h1>
+    <div class="bg-white rounded-xl shadow p-8 max-w-md mx-auto">
+      <div class="flex flex-col items-center mb-6">
+        <img src="../assets/img/avatar-placeholder.png" alt="User  Avatar" class="w-24 h-24 rounded-full mb-4" />
+        <h2 id="profile-name" class="text-xl font-semibold">Nischay Pandey</h2>
+        <p id="profile-email" class="text-slate-600">nischay@example.com</p>
+      </div>
+      <div class="space-y-4 text-slate-700">
+        <p><span class="font-semibold">Mobile:</span> <span id="profile-mobile">+19 2345 67 7890</span></p>
+        <p><span class="font-semibold">Joined:</span> <span id="profile-joined">Sep 1, 2025</span></p>
+      </div>
+      <button id="edit-profile-btn" class="mt-8 w-full bg-amber-400 text-slate-900 py-3 rounded hover:bg-amber-500 transition font-semibold">
+        Edit Profile
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer Include -->
+  <div id="footer-include"></div>
+
+  <!-- Modal Include -->
+  <div id="modal-include"></div>
+
+  <script src="../assets/js/main.js"></script>
+  <script>
+    async function loadComponent(id, url) {
+      const res = await fetch(url);
+      const html = await res.text();
+      document.getElementById(id).innerHTML = html;
+    }
+    loadComponent('header-include', '../components/header.html');
+    loadComponent('footer-include', '../components/footer.html');
+    loadComponent('modal-include', '../components/modal.html');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const editBtn = document.getElementById('edit-profile-btn');
+      editBtn.addEventListener('click', () => {
+        // Prepare modal content
+        const modalContent = document.getElementById('modal-content');
+        modalContent.innerHTML = `
+          <h2 class="text-xl font-bold mb-4">Edit Profile</h2>
+          <form id="edit-profile-form" class="space-y-4">
+            <label class="block">
+              <span class="text-slate-700 font-semibold">Name</span>
+              <input type="text" id="edit-name" class="mt-1 block w-full border border-gray-300 rounded px-3 py-2" value="${document.getElementById('profile-name').textContent}" required />
+            </label>
+            <label class="block">
+              <span class="text-slate-700 font-semibold">Email</span>
+              <input type="email" id="edit-email" class="mt-1 block w-full border border-gray-300 rounded px-3 py-2" value="${document.getElementById('profile-email').textContent}" required />
+            </label>
+            <label class="block">
+              <span class="text-slate-700 font-semibold">Mobile</span>
+              <!-- user/settings.html -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings - Smart Queue Management</title>
+  <link href="../assets/css/styles.css" rel="stylesheet" />
+</head>
+<body class="bg-neutral-100 text-slate-700 min-h-screen flex flex-col">
+
+  <!-- Header Include -->
+  <div id="header-include"></div>
+
+  <main class="flex-grow max-w-3xl mx-auto px-6 py-12">
+    <h1 class="text-3xl font-bold mb-8 text-indigo-700 text-center">Settings</h1>
+    <form id="settings-form" class="bg-white rounded-xl shadow p-8 max-w-md mx-auto space-y-8">
+      <!-- Change Password -->
+      <section>
+        <h2 class="text-xl font-semibold mb-4">Change Password</h2>
+        <div class="space-y-4">
+          <input type="password" id="current-password" placeholder="Current Password" required
+            class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input type="password" id="new-password" placeholder="New Password" required
+            class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input type="password" id="confirm-password" placeholder="Confirm New Password" required
+            class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+      </section>
+
+      <!-- Notification Preferences -->
+      <section>
+        <h2 class="text-xl font-semibold mb-4">Notification Preferences</h2>
+        <div class="flex flex-col space-y-4">
+          <label class="flex items-center space-x-3">
+            <input type="checkbox" id="email-notifications" class="form-checkbox h-5 w-5 text-emerald-500" checked />
+            <span>Email Notifications</span>
+          </label>
+          <label class="flex items-center space-x-3">
+            <input type="checkbox" id="sms-notifications" class="form-checkbox h-5 w-5 text-emerald-500" />
+            <span>SMS Notifications</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Dark Mode -->
+      <section>
+        <h2 class="text-xl font-semibold mb-4">Theme</h2>
+        <label class="flex items-center space-x-3">
+          <span>Dark Mode</span>
+          <input type="checkbox" id="dark-mode-toggle" class="form-checkbox h-5 w-5 text-emerald-500 ml-auto" />
+        </label>
+      </section>
+
+      <button type="submit" class="w-full bg-amber-400 text-slate-900 py-3 rounded hover:bg-amber-500 transition font-semibold">
+        Save Settings
+      </button>
+    </form>
+  </main>
+
+  <!-- Footer Include -->
+  <div id="footer-include"></div>
+
+  <script src="../assets/js/main.js"></script>
+  <script>
+    async function loadComponent(id, url) {
+      const res = await fetch(url);
+      const html = await res.text();
+      document.getElementById(id).innerHTML = html;
+    }
+    loadComponent('header-include', '../components/header.html');
+    loadComponent('footer-include', '../components/footer.html');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const darkToggle = document.getElementById('dark-mode-toggle');
+      const form = document.getElementById('settings-form');
+
+      // Load saved theme preference
+      if (localStorage.getItem('darkMode') === 'true') {
+        document.documentElement.classList.add('dark');
+        darkToggle.checked = true;
+      }
+
+      darkToggle.addEventListener('change', () => {
+        if (darkToggle.checked) {
+          document.documentElement.classList.add('dark');
+          localStorage.setItem('darkMode', 'true');
+        } else {
+          document.documentElement.classList.remove('dark');
+          localStorage.setItem('darkMode', 'false');
+        }
+      });
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const currentPass = document.getElementById('current-password').value.trim();
+        const newPass = document.getElementById('new-password').value.trim();
+        const confirmPass = document.getElementById('confirm-password').value.trim();
+
+        if (!currentPass || !newPass || !confirmPass) {
+          alert('Please fill in all password fields');
+          return;
+        }
+        if (newPass !== confirmPass) {
+          alert('New passwords do not match');
+          return;
+        }
+
+        // Mock save notification preferences
+        alert('Settings saved (mock)');
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>
+
+              

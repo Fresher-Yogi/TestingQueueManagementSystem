@@ -1,0 +1,83 @@
+<!-- user/notifications.html -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notifications - Smart Queue Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet" />
+</head>
+<body class="bg-neutral-100 text-slate-700 min-h-screen flex flex-col">
+
+  <!-- Header Include -->
+  <div id="header-include"></div>
+
+  <main class="flex-grow max-w-3xl mx-auto px-6 py-12">
+    <h1 class="text-3xl font-bold mb-8 text-indigo-700 text-center">Notifications</h1>
+    <div id="notifications-list" class="space-y-4">
+      <!-- Example notification cards -->
+      <div class="bg-white rounded-xl shadow p-4 flex items-start space-x-4 border-l-4 border-emerald-500">
+        <svg class="w-6 h-6 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+        <div>
+          <h2 class="font-semibold text-slate-700">Ticket Confirmed</h2>
+          <p class="text-sm text-slate-600">Your ticket #B023 is now active.</p>
+          <time class="text-xs text-slate-400">10 minutes ago</time>
+          <button class="mt-2 text-amber-500 hover:underline text-sm mark-read-btn">Mark as Read</button>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow p-4 flex items-start space-x-4 border-l-4 border-amber-400">
+        <svg class="w-6 h-6 text-amber-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01" />
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none" />
+        </svg>
+        <div>
+          <h2 class="font-semibold text-slate-700">Service Delay</h2>
+          <p class="text-sm text-slate-600">The hospital service will be closed tomorrow.</p>
+          <time class="text-xs text-slate-400">1 hour ago</time>
+          <button class="mt-2 text-amber-500 hover:underline text-sm mark-read-btn">Mark as Read</button>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow p-4 flex items-start space-x-4 border-l-4 border-indigo-500">
+        <svg class="w-6 h-6 text-indigo-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01" />
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none" />
+        </svg>
+        <div>
+          <h2 class="font-semibold text-slate-700">Info Update</h2>
+          <p class="text-sm text-slate-600">New services added to your area.</p>
+          <time class="text-xs text-slate-400">Yesterday</time>
+          <button class="mt-2 text-amber-500 hover:underline text-sm mark-read-btn">Mark as Read</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Include -->
+  <div id="footer-include"></div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script>
+    async function loadComponent(id, url) {
+      const res = await fetch(url);
+      const html = await res.text();
+      document.getElementById(id).innerHTML = html;
+    }
+    loadComponent('header-include', '../components/header.html');
+    loadComponent('footer-include', '../components/footer.html');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.mark-read-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.closest('div.bg-white').classList.add('opacity-50');
+          btn.textContent = 'Read';
+          btn.disabled = true;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

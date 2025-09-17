@@ -1,0 +1,186 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Queue Management</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header Include -->
+  <div id="header-include"></div>
+
+  <!-- Hero Section -->
+  <section class="relative bg-indigo-600 text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 py-20 flex flex-col md:flex-row items-center justify-between">
+      <div class="max-w-xl">
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-6">
+          Smart Queue Management – Save Time, Stay Notified.
+        </h1>
+        <div class="flex space-x-4">
+          <a href="#" id="get-ticket-btn" class="px-6 py-3 bg-white text-indigo-600 font-semibold rounded shadow hover:bg-indigo-50 transition">
+            Get Ticket
+          </a>
+          <a href="/auth/admin-login.html" class="px-6 py-3 border border-white rounded hover:bg-white hover:text-indigo-600 transition">
+            Admin Login
+          </a>
+        </div>
+      </div>
+      <div class="mt-10 md:mt-0 md:w-1/2">
+        <img src="assets/img/hero-illustration.jpg" alt="Hero Illustration" class="w-full max-w-md mx-auto" />
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="max-w-7xl mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold text-center mb-12">How It Works</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+      <div class="space-y-4">
+        <img src="assets/img/services/select-service.svg" alt="Select Service" class="mx-auto w-20 h-20" />
+        <h3 class="text-xl font-semibold">Select Service</h3>
+        <p class="text-gray-600 max-w-xs mx-auto">Pick hospital, bank, or government service.</p>
+      </div>
+      <div class="space-y-4">
+        <img src="assets/img/services/get-ticket.svg" alt="Get Ticket" class="mx-auto w-20 h-20" />
+        <h3 class="text-xl font-semibold">Get Ticket</h3>
+        <p class="text-gray-600 max-w-xs mx-auto">Generate ticket with QR code.</p>
+      </div>
+      <div class="space-y-4">
+        <img src="assets/img/services/track-queue.svg" alt="Track Queue" class="mx-auto w-20 h-20" />
+        <h3 class="text-xl font-semibold">Track Queue</h3>
+        <p class="text-gray-600 max-w-xs mx-auto">Live updates and notifications.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Services -->
+  <section class="bg-white py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-12">Popular Services</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8">
+        <div class="service-card cursor-pointer bg-indigo-50 rounded-lg p-6 flex flex-col items-center text-indigo-700 hover:bg-indigo-100 transition" data-service="Banking">
+          <img src="assets/img/services/banking.svg" alt="Banking" class="w-16 h-16 mb-4" />
+          <span class="font-semibold">Banking</span>
+        </div>
+        <div class="service-card cursor-pointer bg-indigo-50 rounded-lg p-6 flex flex-col items-center text-indigo-700 hover:bg-indigo-100 transition" data-service="Hospital">
+          <img src="assets/img/services/hospital.svg" alt="Hospital" class="w-16 h-16 mb-4" />
+          <span class="font-semibold">Hospital</span>
+        </div>
+        <div class="service-card cursor-pointer bg-indigo-50 rounded-lg p-6 flex flex-col items-center text-indigo-700 hover:bg-indigo-100 transition" data-service="Government Office">
+          <img src="assets/img/services/government.svg" alt="Government Office" class="w-16 h-16 mb-4" />
+          <span class="font-semibold">Government Office</span>
+        </div>
+        <div class="service-card cursor-pointer bg-indigo-50 rounded-lg p-6 flex flex-col items-center text-indigo-700 hover:bg-indigo-100 transition" data-service="Passport Center">
+          <img src="assets/img/services/passport.svg" alt="Passport Center" class="w-16 h-16 mb-4" />
+          <span class="font-semibold">Passport Center</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="max-w-7xl mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold text-center mb-12">Features</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 text-center text-indigo-700">
+      <div class="space-y-3">
+        <svg class="mx-auto w-12 h-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3"></path>
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"></circle>
+        </svg>
+        <h3 class="font-semibold text-lg">Realtime Queue Updates</h3>
+      </div>
+      <div class="space-y-3">
+        <svg class="mx-auto w-12 h-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01"></path>
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"></circle>
+        </svg>
+        <h3 class="font-semibold text-lg">Notifications & Alerts</h3>
+      </div>
+      <div class="space-y-3">
+        <svg class="mx-auto w-12 h-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect>
+          <path d="M7 16h10M7 12h10M7 8h10"></path>
+        </svg>
+        <h3 class="font-semibold text-lg">QR Code Tickets</h3>
+      </div>
+      <div class="space-y-3">
+        <svg class="mx-auto w-12 h-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 3v18h18"></path>
+          <path d="M3 9h18"></path>
+          <path d="M9 21V9"></path>
+        </svg>
+        <h3 class="font-semibold text-lg">Admin Analytics</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="bg-indigo-600 text-white py-16">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-extrabold mb-6">
+        Join thousands who save hours with Queue Management System.
+      </h2>
+      <a href="/auth/register.html" class="inline-block bg-white text-indigo-600 font-semibold px-8 py-3 rounded shadow hover:bg-indigo-50 transition">
+        Register Now
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer Include -->
+  <div id="footer-include"></div>
+
+  <!-- Modal Include -->
+  <div id="modal-include"></div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Load components dynamically (simulate include)
+    async function loadComponent(id, url) {
+      const res = await fetch(url);
+      const html = await res.text();
+      document.getElementById(id).innerHTML = html;
+    }
+    loadComponent('header-include', 'components/header.html');
+    loadComponent('footer-include', 'components/footer.html');
+    loadComponent('modal-include', 'components/modal.html');
+
+    // Simulate login state
+    const isLoggedIn = false; // Change to true to simulate logged in
+    const userRole = null; // 'user' or 'admin' or null
+
+    // Handle Get Ticket button click
+    document.addEventListener('DOMContentLoaded', () => {
+      const getTicketBtn = document.getElementById('get-ticket-btn');
+      getTicketBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (!isLoggedIn) {
+          // Open login modal
+          const loginBtn = document.querySelector('[data-modal="login"]');
+          if (loginBtn) loginBtn.click();
+          else window.location.href = '/auth/login.html';
+        } else {
+          window.location.href = '/user/service-selection.html';
+        }
+      });
+
+      // Service cards click
+      document.querySelectorAll('.service-card').forEach(card => {
+        card.addEventListener('click', () => {
+          if (!isLoggedIn) {
+            window.location.href = '/auth/login.html';
+          } else {
+            window.location.href = '/user/service-selection.html';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

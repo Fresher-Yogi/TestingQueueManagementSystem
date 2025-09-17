@@ -1,0 +1,113 @@
+<!-- admin/reports.html -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reports & Analytics - Smart Queue Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet" />
+</head>
+<body class="bg-neutral-100 text-slate-700 min-h-screen flex">
+
+  <!-- Sidebar Include -->
+  <div id="sidebar-include" class="hidden md:block"></div>
+
+  <div class="flex flex-col flex-1 min-h-screen">
+    <!-- Header Include -->
+    <div id="header-include"></div>
+
+    <main class="flex-grow max-w-7xl mx-auto px-6 py-8">
+      <h1 class="text-3xl font-bold mb-8 text-indigo-700">Reports & Analytics</h1>
+
+      <!-- Filters -->
+      <form id="filters-form" class="flex flex-col md:flex-row md:items-center md:space-x-6 mb-8 space-y-4 md:space-y-0">
+        <label class="flex flex-col">
+          <span class="font-semibold text-slate-700 mb-1">Date Range</span>
+          <input type="date" id="start-date" class="border border-gray-300 rounded px-3 py-2" />
+          <input type="date" id="end-date" class="border border-gray-300 rounded px-3 py-2 mt-2" />
+        </label>
+        <label class="flex flex-col">
+                    <span class="font-semibold text-slate-700 mb-1">Service Type</span>
+          <select id="service-type" class="border border-gray-300 rounded px-3 py-2">
+            <option value="">All Services</option>
+            <option value="Banking">Banking</option>
+            <option value="Hospital">Hospital</option>
+            <option value="Government Office">Government Office</option>
+            <option value="Passport Center">Passport Center</option>
+          </select>
+        </label>
+        <button type="submit" class="bg-emerald-500 text-white px-6 py-2 rounded hover:bg-emerald-600 transition self-start md:self-auto">
+          Apply Filters
+        </button>
+      </form>
+
+      <!-- Charts -->
+    
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+  <div class="bg-white rounded-xl shadow p-6">
+    <h2 class="text-xl font-semibold mb-4 text-indigo-700">Pie Chart</h2>
+    <div id="pieChartSkeleton" class="h-48 bg-gray-200 animate-pulse rounded"></div>
+    <canvas id="pieChart" class="hidden w-full h-48"></canvas>
+  </div>
+  <div class="bg-white rounded-xl shadow p-6">
+    <h2 class="text-xl font-semibold mb-4 text-indigo-700">Line Chart</h2>
+    <div id="lineChartSkeleton" class="h-48 bg-gray-200 animate-pulse rounded"></div>
+    <canvas id="lineChart" class="hidden w-full h-48"></canvas>
+  </div>
+  <div class="bg-white rounded-xl shadow p-6">
+    <h2 class="text-xl font-semibold mb-4 text-indigo-700">Bar Chart</h2>
+    <div id="barChartSkeleton" class="h-48 bg-gray-200 animate-pulse rounded"></div>
+    <canvas id="barChart" class="hidden w-full h-48"></canvas>
+  </div>
+</div>
+
+
+      <!-- Export Buttons -->
+      <div class="mt-8 flex space-x-4 justify-end">
+        <button id="export-pdf" class="bg-indigo-600 text-white px-5 py-2 rounded hover:bg-indigo-700 transition">Export PDF</button>
+        <button id="export-csv" class="bg-indigo-600 text-white px-5 py-2 rounded hover:bg-indigo-700 transition">Export CSV</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Include -->
+  <div id="modal-include"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/admin/charts.js"></script>
+  <script>
+    async function loadComponent(id, url) {
+      const res = await fetch(url);
+      const html = await res.text();
+      document.getElementById(id).innerHTML = html;
+    }
+    loadComponent('sidebar-include', '../components/sidebar-admin.html');
+    loadComponent('header-include', '../components/header.html');
+    loadComponent('modal-include', '../components/modal.html');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize charts (handled in charts.js)
+      if (typeof initReportsCharts === 'function') {
+        initReportsCharts();
+      }
+
+      // Filter form submit handler
+      document.getElementById('filters-form').addEventListener('submit', e => {
+        e.preventDefault();
+        alert('Filters applied (mock)');
+        // Reload or update charts with filtered data
+      });
+
+      // Export buttons
+      document.getElementById('export-pdf').addEventListener('click', () => {
+        alert('Export PDF (mock)');
+      });
+      document.getElementById('export-csv').addEventListener('click', () => {
+        alert('Export CSV (mock)');
+      });
+    });
+  </script>
+</body>
+</html>

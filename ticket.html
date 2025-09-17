@@ -1,0 +1,54 @@
+<!-- user/ticket.html -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Ticket - Smart Queue Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet" />
+</head>
+<body class="bg-neutral-100 text-slate-700 min-h-screen flex flex-col">
+
+  <!-- Header Include -->
+  <div id="header-include"></div>
+
+  <main class="flex-grow max-w-md mx-auto px-6 py-12">
+    <div class="bg-white rounded-xl shadow p-8 text-center">
+      <h1 class="text-6xl font-extrabold text-indigo-700 mb-6">Ticket #<span id="ticket-number">A001</span></h1>
+      <p class="text-xl font-semibold mb-1" id="service-name">Banking</p>
+      <p class="text-emerald-600 font-medium mb-6" id="estimated-wait">Estimated wait time: 15 minutes</p>
+      <img src="../assets/img/qr-placeholder.png" alt="QR Code" class="mx-auto w-48 h-48 mb-8" />
+      <button id="track-queue-btn" class="bg-indigo-700 text-white px-6 py-3 rounded hover:bg-indigo-800 transition">
+        Track Queue
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer Include -->
+  <div id="footer-include"></div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/user/ticket.js"></script>
+  <script>
+    async function loadComponent(id, url) {
+      const res = await fetch(url);
+      const html = await res.text();
+      document.getElementById(id).innerHTML = html;
+    }
+    loadComponent('header-include', '../components/header.html');
+    loadComponent('footer-include', '../components/footer.html');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Mock data
+      document.getElementById('ticket-number').textContent = 'B023';
+      document.getElementById('service-name').textContent = 'Hospital';
+      document.getElementById('estimated-wait').textContent = 'Estimated wait time: 20 minutes';
+
+      document.getElementById('track-queue-btn').addEventListener('click', () => {
+        window.location.href = '/user/queue-status.html';
+      });
+    });
+  </script>
+</body>
+</html>

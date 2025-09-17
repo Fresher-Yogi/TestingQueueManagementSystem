@@ -1,0 +1,41 @@
+<!-- 404.html -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>404 - Page Not Found</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="/assets/css/styles.css" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-50 flex flex-col items-center justify-center min-h-screen p-6 text-slate-700">
+  <div data-aos="fade-in" class="max-w-md text-center">
+    <img src="/assets/img/404-illustration.svg" alt="404 Not Found" class="mx-auto mb-8 w-64 h-auto" />
+    <h1 class="text-5xl font-bold mb-4">404</h1>
+    <p class="text-lg mb-8">Oops! The page you are looking for does not exist.</p>
+    <button id="back-home-btn" class="bg-indigo-600 text-white px-6 py-3 rounded hover:bg-indigo-700 transition font-semibold">
+      Go Back Home
+    </button>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+  <script>
+    AOS.init({ duration: 800, easing: 'ease-in-out', once: true });
+
+    const btn = document.getElementById('back-home-btn');
+    gsap.fromTo(btn, { y: 0 }, {
+      y: -10,
+      duration: 1,
+      repeat: -1,
+      yoyo: true,
+      ease: 'power1.inOut',
+    });
+
+    btn.addEventListener('click', () => {
+      window.location.href = '/index.html';
+    });
+  </script>
+</body>
+</html>

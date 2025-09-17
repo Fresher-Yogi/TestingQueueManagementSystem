@@ -1,0 +1,95 @@
+<!-- auth/login.html -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Login - Smart Queue Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+  <!-- Header Include -->
+  <div id="header-include"></div>
+
+  <main class="flex-grow flex items-center justify-center px-4 py-12">
+    <div class="max-w-md w-full bg-white rounded-lg shadow-md p-8">
+      <h1 class="text-2xl font-bold mb-6 text-center">User  Login</h1>
+      <form id="loginForm" class="space-y-5" novalidate>
+        <div>
+          <label for="email" class="block mb-1 font-medium">Email or Mobile</label>
+          <input type="text" id="email" name="email" placeholder="Email or Mobile" required
+            class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="password" class="block mb-1 font-medium">Password</label>
+          <input type="password" id="password" name="password" placeholder="Password" required
+            class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="flex items-center justify-between">
+          <label class="inline-flex items-center space-x-2">
+            <input type="checkbox" name="remember" class="form-checkbox h-4 w-4 text-indigo-600" />
+            <span>Remember Me</span>
+          </label>
+          <a href="#" class="text-indigo-600 hover:underline text-sm">Forgot Password?</a>
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded font-semibold hover:bg-indigo-700 transition">
+          Login
+        </button>
+      </form>
+
+      <div class="mt-6 text-center text-gray-500">Or login with</div>
+      <div class="flex justify-center space-x-4 mt-4">
+        <button aria-label="Login with Google" class="flex items-center space-x-2 border border-gray-300 rounded px-4 py-2 hover:bg-gray-100 transition">
+          <img src="../assets/img/social/google.svg" alt="Google" class="w-5 h-5" />
+          <span>Google</span>
+        </button>
+        <button aria-label="Login with Facebook" class="flex items-center space-x-2 border border-gray-300 rounded px-4 py-2 hover:bg-gray-100 transition">
+          <img src="../assets/img/social/facebook.svg" alt="Facebook" class="w-5 h-5" />
+          <span>Facebook</span>
+        </button>
+      </div>
+
+      <p class="mt-6 text-center text-sm text-gray-600">
+        Don't have an account?
+        <a href="register.html" class="text-indigo-600 hover:underline">Register here</a>
+      </p>
+    </div>
+  </main>
+
+  <!-- Footer Include -->
+  <div id="footer-include"></div>
+
+  <!-- Modal Include -->
+  <div id="modal-include"></div>
+
+  <script src="../assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load components
+      async function loadComponent(id, url) {
+        const res = await fetch(url);
+        const html = await res.text();
+        document.getElementById(id).innerHTML = html;
+      }
+      loadComponent('header-include', '../components/header.html');
+      loadComponent('footer-include', '../components/footer.html');
+      loadComponent('modal-include', '../components/modal.html');
+
+      // Form validation and redirect simulation
+      const form = document.getElementById('loginForm');
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const email = form.email.value.trim();
+        const password = form.password.value.trim();
+        if (email && password) {
+          window.location.href = '/user/service-selection.html';
+        } else {
+          alert('Please fill in all fields');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

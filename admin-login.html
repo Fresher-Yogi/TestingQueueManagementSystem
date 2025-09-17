@@ -1,0 +1,71 @@
+<!-- auth/admin-login.html -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Login - Smart Queue Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col">
+
+  <!-- Header Include -->
+  <div id="header-include"></div>
+
+  <main class="flex-grow flex items-center justify-center px-4 py-12">
+    <div class="max-w-md w-full bg-gray-800 rounded-lg shadow-md p-8">
+      <h1 class="text-2xl font-bold mb-6 text-center">Admin Login</h1>
+      <form id="adminLoginForm" class="space-y-5" novalidate>
+        <div>
+          <label for="adminEmail" class="block mb-1 font-medium">Admin Email</label>
+          <input type="email" id="adminEmail" name="adminEmail" placeholder="Admin Email" required
+            class="w-full border border-gray-600 rounded px-3 py-2 bg-gray-900 text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="adminPassword" class="block mb-1 font-medium">Password</label>
+          <input type="password" id="adminPassword" name="adminPassword" placeholder="Password" required
+            class="w-full border border-gray-600 rounded px-3 py-2 bg-gray-900 text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded font-semibold hover:bg-indigo-700 transition">
+          Admin Login
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer Include -->
+  <div id="footer-include"></div>
+
+  <!-- Modal Include -->
+  <div id="modal-include"></div>
+
+  <script src="../assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load components
+      async function loadComponent(id, url) {
+        const res = await fetch(url);
+        const html = await res.text();
+        document.getElementById(id).innerHTML = html;
+      }
+      loadComponent('header-include', '../components/header.html');
+      loadComponent('footer-include', '../components/footer.html');
+      loadComponent('modal-include', '../components/modal.html');
+
+      // Form validation and redirect simulation
+      const form = document.getElementById('adminLoginForm');
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const email = form.adminEmail.value.trim();
+        const password = form.adminPassword.value.trim();
+        if (email && password) {
+          window.location.href = '/admin/dashboard.html';
+        } else {
+          alert('Please fill in all fields');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
